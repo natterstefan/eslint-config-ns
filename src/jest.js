@@ -2,17 +2,23 @@
 
 import jest from 'eslint-plugin-jest'
 
-import { ERROR, OFF, WARN } from './config.js'
+import { ERROR, WARN } from './config.js'
 
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
 export default [
   {
+    files: [
+      '**/*.{test,spec}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+      '**/__tests__/**',
+    ],
     plugins: { jest },
     languageOptions: { globals: jest.environments.globals.globals },
     settings: { jest: { version: 'detect' } },
     rules: {
+      ...jest.configs['flat/style'].rules,
+
       // rules for https://www.npmjs.com/package/eslint-plugin-jest
       'jest/consistent-test-it': [ERROR, { fn: 'it', withinDescribe: 'it' }],
       'jest/expect-expect': ERROR,
@@ -23,11 +29,6 @@ export default [
       'jest/prefer-strict-equal': ERROR,
       'jest/prefer-to-have-length': ERROR,
       'jest/valid-expect': ERROR,
-
-      // deprecated rules
-      'jest/prefer-to-be-null': OFF,
-      'jest/prefer-to-be-undefined': OFF,
     },
-    ...jest.configs['flat/style'],
   },
 ]

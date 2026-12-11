@@ -92,3 +92,18 @@ describe('react preset', () => {
     )
   })
 })
+
+describe('jest preset', () => {
+  const code = "it.only('x', () => { expect(1).toEqual(1) })\n"
+
+  it('applies the custom rules to test files', async () => {
+    const ids = ruleIds(await lint(['jest'], code, 'src/a.test.js'))
+    assert.ok(ids.includes('jest/no-focused-tests'), ids)
+    assert.ok(ids.includes('jest/prefer-strict-equal'), ids)
+  })
+
+  it('does not apply to other files', async () => {
+    const ids = ruleIds(await lint(['jest'], code, 'src/a.js'))
+    assert.ok(!ids.some(id => id.startsWith('jest/')), ids)
+  })
+})
