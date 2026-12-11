@@ -209,6 +209,18 @@ describe('typescript class rules', () => {
   })
 })
 
+describe('getPresets', () => {
+  it('applies the prettier preset last', async () => {
+    const eslint = await createESLint(['prettier', 'javascript'])
+    const config = await eslint.calculateConfigForFile(
+      path.join(fixturesDir, 'a.js'),
+    )
+    const entry = config.rules?.['no-unexpected-multiline']
+    const severity = Array.isArray(entry) ? entry[0] : entry
+    assert.ok(severity === 0 || severity === 'off', JSON.stringify(entry))
+  })
+})
+
 describe('stylistic preset', () => {
   it('reports formatting problems', async () => {
     const ids = ruleIds(

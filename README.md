@@ -138,7 +138,8 @@ export default await getPresets(
 - `next` - Next.js rules from
   [eslint-config-next](https://www.npmjs.com/package/eslint-config-next) (must
   be installed, see below)
-- `prettier` - turns off rules that conflict with Prettier (put it last)
+- `prettier` - turns off rules that conflict with Prettier (`getPresets` always
+  applies it last)
 - `react` -
   [@eslint-react](https://www.npmjs.com/package/@eslint-react/eslint-plugin),
   React Hooks and

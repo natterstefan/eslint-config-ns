@@ -33,6 +33,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 #### :bug: Bug Fix
 
+* `getPresets` always applies the `prettier` preset last, so it turns off the formatting rules of every other preset
 * The `jest` preset's custom rules were replaced by the four `flat/style` rules; they are active again
 * The `typescript` preset no longer fails with "was not found by the project service" in projects (it pointed `tsconfigRootDir` at this package)
 ## v5.0.0 (2023-08-07)

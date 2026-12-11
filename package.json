@@ -16,7 +16,7 @@
     "prettier-config"
   ],
   "scripts": {
-    "lint": "eslint src && prettier src --check",
+    "lint": "eslint src && prettier . --check",
     "test": "node --test \"__tests__/**/*.test.js\"",
     "prepublish": "npm run lint"
   },
