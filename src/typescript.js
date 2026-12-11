@@ -37,6 +37,15 @@ const config = [
       'no-use-before-define': OFF,
       '@typescript-eslint/no-use-before-define': ERROR,
 
+      // the core rules report constructors with parameter properties
+      'no-useless-constructor': OFF,
+      '@typescript-eslint/no-useless-constructor': ERROR,
+      'no-empty-function': OFF,
+      '@typescript-eslint/no-empty-function': [
+        ERROR,
+        { allow: ['arrowFunctions', 'functions', 'methods'] },
+      ],
+
       // allow to use _ as prefix for unused arguments to functions, in order to implement interfaces
       '@typescript-eslint/no-unused-vars': [
         ERROR,

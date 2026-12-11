@@ -146,6 +146,69 @@ describe('next preset', () => {
   })
 })
 
+describe('dev dependencies', () => {
+  const extraneous = 'import-x/no-extraneous-dependencies'
+
+  it('are allowed in TypeScript test files', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['typescript'],
+        "import { ESLint } from 'eslint'\n\nexport default ESLint\n",
+        'src/component.test.tsx',
+      ),
+    )
+    assert.ok(!ids.includes(extraneous), ids)
+  })
+
+  it('are allowed in the flat config file', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['javascript'],
+        "import { ESLint } from 'eslint'\n\nexport default ESLint\n",
+        'eslint.config.mjs',
+      ),
+    )
+    assert.ok(!ids.includes(extraneous), ids)
+  })
+
+  it('are still reported in source files', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['typescript'],
+        "import { ESLint } from 'eslint'\n\nexport default ESLint\n",
+        'src/component.tsx',
+      ),
+    )
+    assert.ok(ids.includes(extraneous), ids)
+  })
+})
+
+describe('typescript class rules', () => {
+  it('allow constructors with parameter properties', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['typescript'],
+        'export class User {\n  constructor(public name: string) {}\n}\n',
+        'src/user.ts',
+      ),
+    )
+    assert.ok(!ids.includes('no-useless-constructor'), ids)
+    assert.ok(!ids.includes('no-empty-function'), ids)
+    assert.ok(!ids.includes('@typescript-eslint/no-useless-constructor'), ids)
+  })
+
+  it('still report useless constructors', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['typescript'],
+        'export class User {\n  constructor() {}\n}\n',
+        'src/user.ts',
+      ),
+    )
+    assert.ok(ids.includes('@typescript-eslint/no-useless-constructor'), ids)
+  })
+})
+
 describe('stylistic preset', () => {
   it('reports formatting problems', async () => {
     const ids = ruleIds(

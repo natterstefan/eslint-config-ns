@@ -56,6 +56,37 @@ const config = [
         },
       ],
       'import-x/prefer-default-export': OFF,
+      // Airbnb's list, extended to TypeScript and ES module files and to
+      // the config files of current tools
+      'import-x/no-extraneous-dependencies': [
+        ERROR,
+        {
+          devDependencies: [
+            'test/**',
+            'tests/**',
+            'spec/**',
+            '**/__tests__/**',
+            '**/__mocks__/**',
+            'test.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+            'test-*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+            '**/*{.,_}{test,spec}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+            '**/*.stories.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
+            '**/.storybook/**',
+            '**/{eslint,prettier,jest,vitest,vite,webpack,rollup,next,playwright}.config.{js,mjs,cjs,ts,mts,cts}',
+            '**/{webpack,rollup}.config.*.{js,mjs,cjs,ts,mts,cts}',
+            '**/jest.setup.{js,mjs,cjs,ts,mts,cts}',
+            '**/vue.config.js',
+            '**/gulpfile.js',
+            '**/gulpfile.*.js',
+            '**/Gruntfile{,.js}',
+            '**/protractor.conf.js',
+            '**/protractor.conf.*.js',
+            '**/karma.conf.js',
+            '**/.eslintrc.js',
+          ],
+          optionalDependencies: false,
+        },
+      ],
     },
   },
 ]
