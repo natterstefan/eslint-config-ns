@@ -23,7 +23,8 @@
   "files": [
     "src",
     "prettier.config.js",
-    "tsconfig.json"
+    "tsconfig.json",
+    "CHANGELOG.md"
   ],
   "devDependencies": {
     "eslint": "10.16.0",
