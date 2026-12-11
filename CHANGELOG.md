@@ -19,6 +19,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * The `jest` preset applies only to `*.test.*`, `*.spec.*` and `__tests__/**` files
 * The `next` preset loads `eslint-config-next` (optional peer `^16.0.0`) directly instead of going through `@eslint/eslintrc`; `next` is no longer a peer dependency
 * `@typescript-eslint/no-empty-interface` is replaced by `@typescript-eslint/no-empty-object-type`
+* `no-confusing-arrow` is no longer enabled (ESLint deprecated it as a formatting rule)
 * `eslint-plugin-prettier` and `@eslint/eslintrc` are no longer dependencies
 
 #### :rocket: New Feature
@@ -27,7 +28,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * `no-unassigned-vars`, `no-useless-assignment` and `preserve-caught-error` are enabled
 * The `react` preset lints `.jsx` files
 * Dependencies updated: `typescript-eslint` 8.74, `eslint-plugin-jest` 29, `eslint-plugin-storybook` 11, `eslint-config-prettier` 10.1.9
-* CI tests Node.js 22 and 24 with ESLint 9.39 and 10
+* CI tests Node.js 22 and 24 with ESLint 9.39.5 and the latest ESLint 10
 
 #### :bug: Bug Fix
 

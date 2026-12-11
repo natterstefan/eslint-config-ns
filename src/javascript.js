@@ -19,7 +19,6 @@ const config = [
       // general ESLint rules
       'class-methods-use-this': OFF,
       'no-case-declarations': OFF,
-      'no-confusing-arrow': [ERROR, { allowParens: false }],
       'no-plusplus': OFF,
       'no-underscore-dangle': OFF, // e.g. __DEV__
       'no-unused-expressions': [
