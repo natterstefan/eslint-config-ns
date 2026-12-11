@@ -12,4 +12,6 @@ const recommended = storybookConfigs['flat/recommended']
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
-export default [...recommended]
+const config = [...recommended]
+
+export default config

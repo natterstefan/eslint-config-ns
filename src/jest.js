@@ -7,7 +7,7 @@ import { ERROR, WARN } from './config.js'
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
-export default [
+const config = [
   {
     files: [
       '**/*.{test,spec}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}',
@@ -32,3 +32,5 @@ export default [
     },
   },
 ]
+
+export default config

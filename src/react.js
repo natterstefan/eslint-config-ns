@@ -12,7 +12,7 @@ import { ERROR, OFF } from './config.js'
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
-export default [
+const config = [
   // lint .jsx files, which ESLint does not match by default
   { name: 'eslint-config-ns/react/files', files: ['**/*.jsx'] },
   eslintReact.configs.recommended,
@@ -47,3 +47,5 @@ export default [
     },
   },
 ]
+
+export default config

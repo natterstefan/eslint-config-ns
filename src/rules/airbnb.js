@@ -43,7 +43,7 @@ import { ERROR, OFF, WARN } from '../config.js'
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
-export default [
+const config = [
   {
     name: 'eslint-config-ns/airbnb',
     plugins: {
@@ -510,3 +510,5 @@ export default [
     },
   },
 ]
+
+export default config

@@ -9,7 +9,7 @@ import airbnb from './rules/airbnb.js'
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
-export default [
+const config = [
   js.configs.recommended,
   ...airbnb,
   // https://www.npmjs.com/package/eslint-plugin-import-x
@@ -60,3 +60,5 @@ export default [
     },
   },
 ]
+
+export default config

@@ -17,4 +17,6 @@ try {
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
-export default [...coreWebVitals, ...typescript]
+const config = [...coreWebVitals, ...typescript]
+
+export default config

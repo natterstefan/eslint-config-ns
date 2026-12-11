@@ -10,7 +10,7 @@ import { ERROR, OFF, typescriptFiles } from './config.js'
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
-export default [
+const config = [
   ...javascript,
   ...tseslintConfigs.recommended,
   importXConfigs.typescript,
@@ -75,3 +75,5 @@ export default [
     },
   },
 ]
+
+export default config
