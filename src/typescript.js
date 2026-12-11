@@ -16,12 +16,6 @@ export default [
   importXConfigs.typescript,
   {
     files: typescriptFiles,
-    languageOptions: {
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
     settings: {
       'import-x/resolver-next': [createTypeScriptImportResolver()],
     },
@@ -60,8 +54,6 @@ export default [
           custom: { regex: '^I[A-Z]', match: true },
         },
       ],
-      // disable old rule
-      '@typescript-eslint/interface-name-prefix': OFF,
 
       /**
        * Can be configured in the tsconfig.json instead
@@ -72,23 +64,10 @@ export default [
       /**
        * e.g. allow extending DefaultRootState and other vendor interfaces
        */
-      '@typescript-eslint/no-empty-interface': [
+      '@typescript-eslint/no-empty-object-type': [
         ERROR,
-        { allowSingleExtends: true },
+        { allowInterfaces: 'with-single-extends' },
       ],
-
-      /**
-       * NOTE: disable both rules as they can report incorrect errors
-       *
-       * eg. assignment of let variable does not work properly with this rule
-       * ```tsx
-       * ;({ statusCode } = err)
-       * ```
-       *
-       * TODO: enable again once this issue is fixed!
-       */
-      'no-extra-semi': OFF,
-      '@typescript-eslint/no-extra-semi': OFF,
 
       // other typescript rules ideally checked by tsconfig.js
       '@typescript-eslint/no-explicit-any': OFF,

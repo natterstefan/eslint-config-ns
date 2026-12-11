@@ -107,3 +107,27 @@ describe('jest preset', () => {
     assert.ok(!ids.some(id => id.startsWith('jest/')), ids)
   })
 })
+
+describe('typescript preset', () => {
+  it('lints without a tsconfig.json and reports interface names', async () => {
+    const messages = await lint(
+      ['typescript'],
+      'export interface Props { a: string }\n',
+      'src/a.ts',
+    )
+    assert.ok(!messages.some(message => message.fatal), messages)
+    assert.ok(
+      ruleIds(messages).includes('@typescript-eslint/naming-convention'),
+      ruleIds(messages),
+    )
+  })
+
+  it('accepts interfaces prefixed with I', async () => {
+    const messages = await lint(
+      ['typescript'],
+      'export interface IProps { a: string }\n',
+      'src/b.ts',
+    )
+    assert.deepEqual(messages, [])
+  })
+})
