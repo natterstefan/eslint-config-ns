@@ -6,8 +6,17 @@ import { ESLint } from 'eslint'
 
 import { getPresets } from '../../src/index.js'
 
-/** Directory used as ESLint's `cwd`; `lintText` needs no real files there. */
-export const fixturesDir = path.join(import.meta.dirname, '..', 'fixtures')
+/**
+ * Directory used as ESLint's `cwd`; `lintText` needs no real files there. It
+ * sits outside `__tests__` so that the `__tests__` globs of the presets do not match
+ * every linted file.
+ */
+export const fixturesDir = path.join(
+  import.meta.dirname,
+  '..',
+  '..',
+  'fixtures',
+)
 
 /**
  * Creates an ESLint instance that uses only the given presets.
