@@ -208,3 +208,15 @@ describe('typescript class rules', () => {
     assert.ok(ids.includes('@typescript-eslint/no-useless-constructor'), ids)
   })
 })
+
+describe('getPresets', () => {
+  it('applies the prettier preset last', async () => {
+    const eslint = await createESLint(['prettier', 'javascript'])
+    const config = await eslint.calculateConfigForFile(
+      path.join(fixturesDir, 'a.js'),
+    )
+    const entry = config.rules?.['no-unexpected-multiline']
+    const severity = Array.isArray(entry) ? entry[0] : entry
+    assert.ok(severity === 0 || severity === 'off', JSON.stringify(entry))
+  })
+})
