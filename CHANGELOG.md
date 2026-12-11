@@ -27,6 +27,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * The `javascript` preset adds ESLint's recommended rules and the non-formatting rules of `eslint-config-airbnb-base@15.0.0`
 * `no-unassigned-vars`, `no-useless-assignment` and `preserve-caught-error` are enabled
 * The `react` preset lints `.jsx` files
+* New optional `stylistic` preset: Airbnb's formatting rules on `@stylistic/eslint-plugin` (^6.0.1), for projects without Prettier
 * Dependencies updated: `typescript-eslint` 8.74, `eslint-plugin-jest` 29, `eslint-plugin-storybook` 11, `eslint-config-prettier` 10.1.9
 * CI tests Node.js 22 and 24 with ESLint 9.39.5 and the latest ESLint 10
 

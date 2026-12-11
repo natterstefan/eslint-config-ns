@@ -220,3 +220,28 @@ describe('getPresets', () => {
     assert.ok(severity === 0 || severity === 'off', JSON.stringify(entry))
   })
 })
+
+describe('stylistic preset', () => {
+  it('reports formatting problems', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['javascript', 'stylistic'],
+        'const f = a => a ? 1 : 2\nexport default f\n',
+        'src/a.js',
+      ),
+    )
+    assert.ok(ids.includes('@stylistic/semi'), ids)
+    assert.ok(ids.includes('@stylistic/no-confusing-arrow'), ids)
+  })
+
+  it('is turned off by the prettier preset', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['javascript', 'stylistic', 'prettier'],
+        'const f = a => a ? 1 : 2\nexport default f\n',
+        'src/a.js',
+      ),
+    )
+    assert.ok(!ids.some(id => id.startsWith('@stylistic/')), ids)
+  })
+})
