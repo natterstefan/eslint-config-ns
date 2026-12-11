@@ -54,3 +54,41 @@ describe('javascript preset', () => {
     }
   })
 })
+
+describe('react preset', () => {
+  it('reports a missing key', async () => {
+    const messages = await lint(
+      ['react'],
+      'export const L = ({ xs }) => <ul>{xs.map(x => <li>{x}</li>)}</ul>\n',
+      'src/c.jsx',
+    )
+    assert.ok(
+      ruleIds(messages).includes('@eslint-react/no-missing-key'),
+      ruleIds(messages),
+    )
+  })
+
+  it('reports conditional hooks', async () => {
+    const messages = await lint(
+      ['react'],
+      "import { useState } from 'react'\nexport function C({ a }) { if (a) { useState(0) } return null }\n",
+      'src/c.jsx',
+    )
+    assert.ok(
+      ruleIds(messages).includes('react-hooks/rules-of-hooks'),
+      ruleIds(messages),
+    )
+  })
+
+  it('reports images without alt text', async () => {
+    const messages = await lint(
+      ['react'],
+      'export const I = () => <img src="x.png" />\n',
+      'src/c.jsx',
+    )
+    assert.ok(
+      ruleIds(messages).includes('jsx-a11y/alt-text'),
+      ruleIds(messages),
+    )
+  })
+})
