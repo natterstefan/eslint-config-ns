@@ -1,9 +1,8 @@
 // @ts-check
 
-// eslint-disable-next-line import/no-unresolved -- False positive
-import tseslint from 'typescript-eslint'
-// @ts-expect-error -- False positive
-import importPlugin from 'eslint-plugin-import'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import { flatConfigs as importXConfigs } from 'eslint-plugin-import-x'
+import { configs as tseslintConfigs } from 'typescript-eslint'
 
 import javascript from './javascript.js'
 import { ERROR, OFF, typescriptFiles } from './config.js'
@@ -13,8 +12,8 @@ import { ERROR, OFF, typescriptFiles } from './config.js'
  */
 export default [
   ...javascript,
-  ...tseslint.configs.recommended,
-  importPlugin.configs.typescript,
+  ...tseslintConfigs.recommended,
+  importXConfigs.typescript,
   {
     files: typescriptFiles,
     languageOptions: {
@@ -23,7 +22,9 @@ export default [
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    settings: { 'import/resolver': 'typescript' },
+    settings: {
+      'import-x/resolver-next': [createTypeScriptImportResolver()],
+    },
     rules: {
       /**
        * Typescript Rules

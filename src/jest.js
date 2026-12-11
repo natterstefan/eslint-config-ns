@@ -9,7 +9,7 @@ import { ERROR, OFF, WARN } from './config.js'
  */
 export default [
   {
-    plugins: { jest: jest },
+    plugins: { jest },
     languageOptions: { globals: jest.environments.globals.globals },
     settings: { jest: { version: 'detect' } },
     rules: {

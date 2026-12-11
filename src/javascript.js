@@ -1,21 +1,20 @@
 // @ts-check
 
-// TODO: wait for https://github.com/airbnb/javascript/issues/2961
-// import eslintConfigAirbnbBase from 'eslint-config-airbnb-base'
-// @ts-expect-error -- False positive
-import importPlugin from 'eslint-plugin-import'
+import js from '@eslint/js'
+import { flatConfigs as importXConfigs } from 'eslint-plugin-import-x'
 
 import { ERROR, OFF } from './config.js'
+import airbnb from './rules/airbnb.js'
+
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
 export default [
-  // https://www.npmjs.com/package/eslint-plugin-import
-  importPlugin.flatConfigs.recommended,
+  js.configs.recommended,
+  ...airbnb,
+  // https://www.npmjs.com/package/eslint-plugin-import-x
+  importXConfigs.recommended,
   {
-    plugins: {
-      // 'eslint-config-airbnb-base': eslintConfigAirbnbBase,
-    },
     rules: {
       // general ESLint rules
       'class-methods-use-this': OFF,
@@ -33,9 +32,14 @@ export default [
       'sort-imports': OFF,
       'sort-keys': OFF,
 
-      // rules for https://github.com/benmosher/eslint-plugin-import
-      'import/extensions': 0,
-      'import/order': [
+      // part of ESLint's recommended rules from ESLint 10 on
+      'no-unassigned-vars': ERROR,
+      'no-useless-assignment': ERROR,
+      'preserve-caught-error': ERROR,
+
+      // rules for https://github.com/un-ts/eslint-plugin-import-x
+      'import-x/extensions': 0,
+      'import-x/order': [
         ERROR,
         {
           'newlines-between': 'always',
@@ -52,7 +56,7 @@ export default [
           ],
         },
       ],
-      'import/prefer-default-export': OFF,
+      'import-x/prefer-default-export': OFF,
     },
   },
 ]

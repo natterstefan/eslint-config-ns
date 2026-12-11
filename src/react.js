@@ -5,6 +5,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y'
 // https://www.npmjs.com/package/eslint-plugin-react
 import reactPlugin from 'eslint-plugin-react'
 // rules for https://www.npmjs.com/package/eslint-plugin-react-hooks
+// eslint-disable-next-line import-x/default -- the plugin is CommonJS without an ESM default export declaration
 import reactHooksPlugin from 'eslint-plugin-react-hooks'
 
 import { ERROR, OFF } from './config.js'
