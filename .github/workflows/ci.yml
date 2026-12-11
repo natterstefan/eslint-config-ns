@@ -16,19 +16,24 @@ permissions:
 
 jobs:
   validate:
+    name: validate (node ${{ matrix.node }}, eslint ${{ matrix.eslint }})
     strategy:
+      fail-fast: false
       matrix:
-        version: [22, 24]
+        node: [22, 24]
+        eslint: ['9.39.5', '10']
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
         with:
-          node-version: ${{ matrix.version }}
-          cache: "npm"
+          node-version: ${{ matrix.node }}
+          cache: 'npm'
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+
+      - run: npm install --no-save --ignore-scripts eslint@${{ matrix.eslint }}
 
       - run: npm run lint
 

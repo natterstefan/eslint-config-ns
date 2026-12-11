@@ -6,6 +6,35 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- DO NOT CHANGE THESE COMMENTS - See .github/actions/release.yml -->
 <!-- insert-new-changelog-here -->
+## v6.0.0 (unreleased)
+
+#### :boom: Breaking Change
+
+* `eslint-config-ns-base`, `eslint-config-ns-ts-base` and `eslint-config-ns-ts` are merged into `eslint-config-ns`, which uses flat config only (`getPresets(...)`)
+* Node.js `^22.13.0 || >=24` and ESLint `^9.39.0 || ^10.0.0` are required
+* `eslint-plugin-import` is replaced by `eslint-plugin-import-x`: rule IDs change from `import/*` to `import-x/*`
+* `eslint-plugin-react` is replaced by `@eslint-react/eslint-plugin`; dropped rules without equivalent: `react/jsx-curly-brace-presence`, `react/jsx-filename-extension`, `react/jsx-props-no-spreading`, `react/sort-comp`, `react/function-component-definition`, `react/prop-types`, `react/require-default-props` and the rest of `eslint-plugin-react`'s recommended set
+* `eslint-plugin-jsx-a11y` is replaced by `eslint-plugin-jsx-a11y-x`: rule IDs change from `jsx-a11y/*` to `jsx-a11y-x/*`
+* `eslint-plugin-react-hooks` 7: its recommended config includes the React Compiler rules
+* The `jest` preset applies only to `*.test.*`, `*.spec.*` and `__tests__/**` files
+* The `next` preset loads `eslint-config-next` (optional peer `^16.0.0`) directly instead of going through `@eslint/eslintrc`; `next` is no longer a peer dependency
+* `@typescript-eslint/no-empty-interface` is replaced by `@typescript-eslint/no-empty-object-type`
+* `no-confusing-arrow` is no longer enabled (ESLint deprecated it as a formatting rule)
+* `eslint-plugin-prettier` and `@eslint/eslintrc` are no longer dependencies
+
+#### :rocket: New Feature
+
+* The `javascript` preset adds ESLint's recommended rules and the non-formatting rules of `eslint-config-airbnb-base@15.0.0`
+* `no-unassigned-vars`, `no-useless-assignment` and `preserve-caught-error` are enabled
+* The `react` preset lints `.jsx` files
+* Dependencies updated: `typescript-eslint` 8.74, `eslint-plugin-jest` 29, `eslint-plugin-storybook` 11, `eslint-config-prettier` 10.1.9
+* CI tests Node.js 22 and 24 with ESLint 9.39.5 and the latest ESLint 10
+
+#### :bug: Bug Fix
+
+* `getPresets` always applies the `prettier` preset last, so it turns off the formatting rules of every other preset
+* The `jest` preset's custom rules were replaced by the four `flat/style` rules; they are active again
+* The `typescript` preset no longer fails with "was not found by the project service" in projects (it pointed `tsconfigRootDir` at this package)
 ## v5.0.0 (2023-08-07)
 
 #### :rocket: New Feature

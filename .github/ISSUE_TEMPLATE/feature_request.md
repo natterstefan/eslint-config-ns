@@ -17,8 +17,8 @@ Brief explanation of the feature you have in mind.
 
 ## Basic example
 
-If you want you can include a basic code example. Omit this section if it's
-not applicable.
+If you want you can include a basic code example. Omit this section if it's not
+applicable.
 
 ## Motivation
 
