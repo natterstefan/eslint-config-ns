@@ -8,7 +8,7 @@
  *
  * inspired by https://github.com/molindo/eslint-config-molindo/blob/9c0d2ce5993487600a7401de3c0dff61b08c46f6/src/index.js#L3-L17
  *
- * @param {...('javascript'|'jest'|'next'|'prettier'|'react'|'storybook'|'typescript')} names - The names of configurations to load
+ * @param {...('javascript'|'jest'|'next'|'prettier'|'react'|'storybook'|'stylistic'|'typescript')} names - The names of configurations to load
  * @returns {Promise<import('eslint').Linter.Config[]>}
  */
 export async function getPresets(...names) {
