@@ -131,3 +131,17 @@ describe('typescript preset', () => {
     assert.deepEqual(messages, [])
   })
 })
+
+describe('next preset', () => {
+  it('combines with typescript and react presets', async () => {
+    const messages = await lint(
+      ['typescript', 'react', 'next'],
+      'export default function Page() { return <img src="/a.png" alt="" /> }\n',
+      'app/page.tsx',
+    )
+    assert.ok(
+      ruleIds(messages).includes('@next/next/no-img-element'),
+      ruleIds(messages),
+    )
+  })
+})

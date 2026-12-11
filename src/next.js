@@ -1,24 +1,20 @@
 // @ts-check
 
-import { FlatCompat } from '@eslint/eslintrc'
+/** @type {Array<import('eslint').Linter.Config>} */
+let coreWebVitals
+/** @type {Array<import('eslint').Linter.Config>} */
+let typescript
 
-const compat = new FlatCompat({
-  // import.meta.dirname is available after Node.js v20.11.0
-  baseDirectory: import.meta.dirname,
-})
-
-/**
- * @returns {Array<import('eslint').Linter.Config>}
- */
-function loadConfig() {
-  try {
-    return [...compat.extends('next/core-web-vitals', 'next/typescript')]
-  } catch {
-    throw new Error(
-      'eslint-config-ns: The "next" preset requires the "next" package to be installed. ' +
-        'Please install it: npm install --save-dev next',
-    )
-  }
+try {
+  coreWebVitals = (await import('eslint-config-next/core-web-vitals')).default
+  typescript = (await import('eslint-config-next/typescript')).default
+} catch {
+  throw new Error(
+    'eslint-config-ns: The "next" preset requires "eslint-config-next". Install it: npm install --save-dev eslint-config-next',
+  )
 }
 
-export default loadConfig()
+/**
+ * @type {Array<import('eslint').Linter.Config>}
+ */
+export default [...coreWebVitals, ...typescript]
