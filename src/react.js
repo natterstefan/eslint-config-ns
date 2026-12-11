@@ -2,9 +2,8 @@
 
 // https://www.npmjs.com/package/@eslint-react/eslint-plugin
 import eslintReact from '@eslint-react/eslint-plugin'
-// https://www.npmjs.com/package/eslint-plugin-jsx-a11y
-// @ts-expect-error -- eslint-plugin-jsx-a11y ships no type declarations
-import jsxA11y from 'eslint-plugin-jsx-a11y'
+// https://www.npmjs.com/package/eslint-plugin-jsx-a11y-x
+import jsxA11y from 'eslint-plugin-jsx-a11y-x'
 // https://www.npmjs.com/package/eslint-plugin-react-hooks
 import reactHooks from 'eslint-plugin-react-hooks'
 
@@ -18,7 +17,7 @@ export default [
   { name: 'eslint-config-ns/react/files', files: ['**/*.jsx'] },
   eslintReact.configs.recommended,
   reactHooks.configs.flat.recommended,
-  jsxA11y.flatConfigs.recommended,
+  jsxA11y.configs.recommended,
   {
     languageOptions: {
       parserOptions: { ecmaFeatures: { jsx: true } },

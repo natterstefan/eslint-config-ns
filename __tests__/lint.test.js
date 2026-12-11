@@ -87,7 +87,7 @@ describe('react preset', () => {
       'src/c.jsx',
     )
     assert.ok(
-      ruleIds(messages).includes('jsx-a11y/alt-text'),
+      ruleIds(messages).includes('jsx-a11y-x/alt-text'),
       ruleIds(messages),
     )
   })
