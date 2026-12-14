@@ -61,6 +61,12 @@ const config = [
           format: ['PascalCase'],
           leadingUnderscore: 'allow',
           custom: { regex: '^I[A-Z]', match: true },
+          // global interfaces a project augments keep their own names
+          filter: {
+            regex:
+              '^(Window|Document|Navigator|HTMLElement|ProcessEnv|ImportMeta|ImportMetaEnv|IntrinsicElements|CSSProperties|Global)$',
+            match: false,
+          },
         },
       ],
 

@@ -18,6 +18,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * `eslint-plugin-react-hooks` 7: its recommended config includes the React Compiler rules
 * The `jest` preset applies only to `*.test.*`, `*.spec.*` and `__tests__/**` files
 * The `next` preset loads `eslint-config-next` (optional peer `^16.0.0`) directly instead of going through `@eslint/eslintrc`; `next` is no longer a peer dependency
+* The `next` preset no longer includes `eslint-config-next/typescript`: the `typescript` preset covers it, and `@typescript-eslint/no-unused-vars` and `@typescript-eslint/no-unused-expressions` stay errors instead of warnings
 * `@typescript-eslint/no-empty-interface` is replaced by `@typescript-eslint/no-empty-object-type`
 * `no-confusing-arrow` is no longer enabled (ESLint deprecated it as a formatting rule)
 * `eslint-plugin-prettier` and `@eslint/eslintrc` are no longer dependencies
@@ -35,6 +36,10 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * `getPresets` always applies the `prettier` preset last, so it turns off the formatting rules of every other preset
 * The `jest` preset's custom rules were replaced by the four `flat/style` rules; they are active again
 * The `typescript` preset no longer fails with "was not found by the project service" in projects (it pointed `tsconfigRootDir` at this package)
+* The `next` preset no longer fails with `Cannot redefine plugin "@typescript-eslint"` (or `"react-hooks"`) when the project resolves another version of the plugin than `eslint-config-next` does
+* The `next` preset sets `settings.react.version` to the installed React version, so `eslint-plugin-react` from `eslint-config-next` no longer crashes on ESLint 10 (`getFilename is not a function`)
+* The `next` preset allows re-exporting a default in Next.js route files (`export { default } from './opengraph-image'` in `twitter-image.tsx`) and `next/font` imports such as `DM_Sans`; `getPresets` applies it after the other presets so these exceptions hold in any order
+* The `typescript` preset accepts augmented global interfaces (`interface Window`) without the `I` prefix
 ## v5.0.0 (2023-08-07)
 
 #### :rocket: New Feature
