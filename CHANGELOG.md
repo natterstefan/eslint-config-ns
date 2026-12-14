@@ -27,6 +27,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 * The `javascript` preset adds ESLint's recommended rules and the non-formatting rules of `eslint-config-airbnb-base@15.0.0`
 * `no-unassigned-vars`, `no-useless-assignment` and `preserve-caught-error` are enabled
+* Three Airbnb rules are relaxed: `no-use-before-define` (and its TypeScript version) allows calling a function declared further down, `no-continue` is off, and `no-restricted-syntax` no longer bans `for…of` (`for…in`, labels and `with` stay banned)
 * The `react` preset lints `.jsx` files
 * New optional `stylistic` preset: Airbnb's formatting rules on `@stylistic/eslint-plugin` (^6.0.1), for projects without Prettier
 * Dependencies updated: `typescript-eslint` 8.74, `eslint-plugin-jest` 29, `eslint-plugin-storybook` 11, `eslint-config-prettier` 10.1.9

@@ -35,7 +35,11 @@ const config = [
       // NOTE: disable the base rule as it can report incorrect errors
       // https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/no-use-before-define.md
       'no-use-before-define': OFF,
-      '@typescript-eslint/no-use-before-define': ERROR,
+      // function declarations are hoisted, so calling one above it is safe
+      '@typescript-eslint/no-use-before-define': [
+        ERROR,
+        { functions: false, classes: true, variables: true },
+      ],
 
       // the core rules report constructors with parameter properties
       'no-useless-constructor': OFF,
