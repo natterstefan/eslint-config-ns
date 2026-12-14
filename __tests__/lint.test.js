@@ -2,6 +2,8 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
 
+import { getPresets } from '../src/index.js'
+
 import { createESLint, fixturesDir, lint, ruleIds } from './helpers/lint.js'
 
 describe('javascript preset', () => {
@@ -122,6 +124,18 @@ describe('typescript preset', () => {
     )
   })
 
+  it('accepts augmented global interfaces such as Window', async () => {
+    const messages = await lint(
+      ['typescript'],
+      'declare global {\n  interface Window {\n    hbspt?: unknown\n  }\n}\n\nexport {}\n',
+      'src/global.d.ts',
+    )
+    assert.ok(
+      !ruleIds(messages).includes('@typescript-eslint/naming-convention'),
+      ruleIds(messages),
+    )
+  })
+
   it('accepts interfaces prefixed with I', async () => {
     const messages = await lint(
       ['typescript'],
@@ -143,6 +157,79 @@ describe('next preset', () => {
       ruleIds(messages).includes('@next/next/no-img-element'),
       ruleIds(messages),
     )
+  })
+})
+
+describe('next preset with Next.js files', () => {
+  it('allows re-exporting a default in route files, in any preset order', async () => {
+    for (const presets of [
+      ['typescript', 'react', 'next'],
+      ['next', 'typescript', 'react'],
+    ]) {
+      const ids = ruleIds(
+        await lint(
+          /** @type {any} */ (presets),
+          "export { default } from './opengraph-image'\n",
+          'src/app/[locale]/page-a/twitter-image.tsx',
+        ),
+      )
+      assert.ok(!ids.includes('no-restricted-exports'), ids)
+    }
+  })
+
+  it('still reports a re-exported default outside route files', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['typescript', 'react', 'next'],
+        "export { default } from './button'\n",
+        'src/components/index.ts',
+      ),
+    )
+    assert.ok(ids.includes('no-restricted-exports'), ids)
+  })
+
+  it('parses .mts files with the TypeScript parser', async () => {
+    const messages = await lint(
+      ['typescript', 'react', 'next'],
+      'export interface IConfig {\n  a: string\n}\n',
+      'vitest.config.mts',
+    )
+    assert.deepEqual(
+      messages.filter(message => message.fatal),
+      [],
+    )
+  })
+
+  it('accepts next/font imports', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['typescript', 'react', 'next'],
+        "import { DM_Sans } from 'next/font/google'\n\nexport const font = DM_Sans({ subsets: ['latin'] })\n",
+        'src/app/fonts.ts',
+      ),
+    )
+    assert.ok(!ids.includes('camelcase'), ids)
+  })
+
+  it('gives eslint-plugin-react a React version instead of "detect"', async () => {
+    const eslint = await createESLint(['typescript', 'react', 'next'])
+    const config = await eslint.calculateConfigForFile(
+      path.join(fixturesDir, 'app/page.tsx'),
+    )
+    const version = config.settings?.react?.version
+    assert.match(String(version), /^\d+\.\d+\.\d+/)
+  })
+
+  it('registers one @typescript-eslint and react-hooks plugin object each', async () => {
+    const configs = await getPresets('typescript', 'react', 'next')
+    for (const name of ['@typescript-eslint', 'react-hooks']) {
+      const plugins = new Set(
+        configs.flatMap(entry =>
+          entry.plugins?.[name] ? [entry.plugins[name]] : [],
+        ),
+      )
+      assert.equal(plugins.size, 1, name)
+    }
   })
 })
 
