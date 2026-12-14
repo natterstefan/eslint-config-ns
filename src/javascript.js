@@ -7,6 +7,26 @@ import { ERROR, OFF } from './config.js'
 import airbnb from './rules/airbnb.js'
 
 /**
+ * Airbnb bans `for…of` because transpiling it needed regenerator-runtime,
+ * which current targets no longer do. The rest of its list stays.
+ *
+ * @type {import('eslint').Linter.RuleEntry}
+ */
+const restrictedSyntax = (() => {
+  const entry = airbnb.find(block => block.rules?.['no-restricted-syntax'])
+    ?.rules?.['no-restricted-syntax']
+  if (!Array.isArray(entry)) return ERROR
+  const [severity, ...selectors] = entry
+  return [
+    severity,
+    ...selectors.filter(
+      selector =>
+        typeof selector !== 'object' || selector.selector !== 'ForOfStatement',
+    ),
+  ]
+})()
+
+/**
  * @type {Array<import('eslint').Linter.Config>}
  */
 const config = [
@@ -19,6 +39,13 @@ const config = [
       // general ESLint rules
       'class-methods-use-this': OFF,
       'no-case-declarations': OFF,
+      'no-continue': OFF,
+      'no-restricted-syntax': restrictedSyntax,
+      // function declarations are hoisted, so calling one above it is safe
+      'no-use-before-define': [
+        ERROR,
+        { functions: false, classes: true, variables: true },
+      ],
       'no-plusplus': OFF,
       'no-underscore-dangle': OFF, // e.g. __DEV__
       'no-unused-expressions': [

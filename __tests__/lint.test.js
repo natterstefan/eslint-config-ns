@@ -25,6 +25,34 @@ describe('javascript preset', () => {
     assert.ok(!ruleIds(messages).includes('no-plusplus'))
   })
 
+  it('allows for…of and continue, still reports for…in', async () => {
+    const ids = ruleIds(
+      await lint(
+        ['javascript'],
+        'const xs = [1, 2]\nlet sum = 0\nfor (const x of xs) {\n  if (x > 1) continue\n  sum += x\n}\nfor (const key in { a: 1 }) {\n  sum += key.length\n}\nexport default sum\n',
+        'src/a.js',
+      ),
+    )
+    assert.ok(!ids.includes('no-continue'), ids)
+    assert.equal(ids.filter(id => id === 'no-restricted-syntax').length, 1, ids)
+  })
+
+  it('allows calling a function declared below, still reports variables', async () => {
+    for (const [presets, file, rule] of [
+      [['javascript'], 'src/a.js', 'no-use-before-define'],
+      [['typescript'], 'src/a.ts', '@typescript-eslint/no-use-before-define'],
+    ]) {
+      const ids = ruleIds(
+        await lint(
+          /** @type {any} */ (presets),
+          'export const a = b()\nexport const c = d\nfunction b() {\n  return 1\n}\nconst d = 2\n',
+          /** @type {string} */ (file),
+        ),
+      )
+      assert.equal(ids.filter(id => id === rule).length, 1, ids)
+    }
+  })
+
   it('reports var (Airbnb)', async () => {
     const messages = await lint(
       ['javascript'],
