@@ -83,6 +83,32 @@ describe('javascript preset', () => {
       )
     }
   })
+
+  it('resolves extensionless imports of .jsx files', async () => {
+    for (const file of ['resolve/app.js', 'resolve/app.jsx']) {
+      const messages = await lint(
+        ['javascript', 'react', 'prettier'],
+        "import Button from './Button'\n\nexport default Button\n",
+        file,
+      )
+      assert.ok(
+        !ruleIds(messages).includes('import-x/no-unresolved'),
+        ruleIds(messages),
+      )
+    }
+  })
+
+  it('still reports imports that do not resolve', async () => {
+    const messages = await lint(
+      ['javascript'],
+      "import Missing from './Missing'\n\nexport default Missing\n",
+      'resolve/app.js',
+    )
+    assert.ok(
+      ruleIds(messages).includes('import-x/no-unresolved'),
+      ruleIds(messages),
+    )
+  })
 })
 
 describe('react preset', () => {
@@ -171,6 +197,30 @@ describe('typescript preset', () => {
       'src/b.ts',
     )
     assert.deepEqual(messages, [])
+  })
+
+  it('allows short-circuit expressions like the javascript preset', async () => {
+    const messages = await lint(
+      ['typescript'],
+      'declare const ready: boolean\ndeclare function start(): void\n\nready && start()\n',
+      'src/b.ts',
+    )
+    assert.ok(
+      !ruleIds(messages).includes('@typescript-eslint/no-unused-expressions'),
+      ruleIds(messages),
+    )
+  })
+
+  it('still reports unused expressions in TypeScript files', async () => {
+    const messages = await lint(
+      ['typescript'],
+      'declare const a: number\n\na + 1\n',
+      'src/b.ts',
+    )
+    assert.ok(
+      ruleIds(messages).includes('@typescript-eslint/no-unused-expressions'),
+      ruleIds(messages),
+    )
   })
 })
 

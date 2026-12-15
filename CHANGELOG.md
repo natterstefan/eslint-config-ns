@@ -41,6 +41,8 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * The `next` preset sets `settings.react.version` to the installed React version, so `eslint-plugin-react` from `eslint-config-next` no longer crashes on ESLint 10 (`getFilename is not a function`)
 * The `next` preset allows re-exporting a default in Next.js route files (`export { default } from './opengraph-image'` in `twitter-image.tsx`) and `next/font` imports such as `DM_Sans`; `getPresets` applies it after the other presets so these exceptions hold in any order
 * The `typescript` preset accepts augmented global interfaces (`interface Window`) without the `I` prefix
+* The `typescript` preset allows short-circuit expressions such as `ready && start()`, like the `javascript` preset (`@typescript-eslint/no-unused-expressions` replaced the core rule with stricter defaults)
+* The `javascript` preset resolves extensionless imports of `.jsx` files (`import Button from './Button'`) again
 ## v5.0.0 (2023-08-07)
 
 #### :rocket: New Feature

@@ -1,7 +1,10 @@
 // @ts-check
 
 import js from '@eslint/js'
-import { flatConfigs as importXConfigs } from 'eslint-plugin-import-x'
+import {
+  createNodeResolver,
+  flatConfigs as importXConfigs,
+} from 'eslint-plugin-import-x'
 
 import { ERROR, OFF } from './config.js'
 import airbnb from './rules/airbnb.js'
@@ -27,6 +30,16 @@ const restrictedSyntax = (() => {
 })()
 
 /**
+ * Options of `no-unused-expressions`, shared with its TypeScript replacement.
+ * Short-circuit evaluations such as `ready && start()` are allowed.
+ */
+export const unusedExpressions = {
+  allowShortCircuit: true,
+  allowTernary: false,
+  allowTaggedTemplates: false,
+}
+
+/**
  * @type {Array<import('eslint').Linter.Config>}
  */
 const config = [
@@ -35,6 +48,14 @@ const config = [
   // https://www.npmjs.com/package/eslint-plugin-import-x
   importXConfigs.recommended,
   {
+    settings: {
+      // resolves extensionless imports of these files, as Airbnb did
+      'import-x/resolver-next': [
+        createNodeResolver({
+          extensions: ['.mjs', '.js', '.jsx', '.json', '.cjs'],
+        }),
+      ],
+    },
     rules: {
       // general ESLint rules
       'class-methods-use-this': OFF,
@@ -48,13 +69,7 @@ const config = [
       ],
       'no-plusplus': OFF,
       'no-underscore-dangle': OFF, // e.g. __DEV__
-      'no-unused-expressions': [
-        2,
-        {
-          // allow short circuit evaluations in your expressions
-          allowShortCircuit: true,
-        },
-      ],
+      'no-unused-expressions': [ERROR, unusedExpressions],
       'sort-imports': OFF,
       'sort-keys': OFF,
 
