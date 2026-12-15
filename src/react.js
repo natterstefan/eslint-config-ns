@@ -16,17 +16,18 @@ const config = [
   // lint .jsx files, which ESLint does not match by default
   { name: 'eslint-config-ns/react/files', files: ['**/*.jsx'] },
   eslintReact.configs.recommended,
-  reactHooks.configs.flat.recommended,
   jsxA11y.configs.recommended,
   {
+    plugins: { 'react-hooks': reactHooks },
     languageOptions: {
       parserOptions: { ecmaFeatures: { jsx: true } },
       globals: { __DEV__: true },
     },
     rules: {
       /**
-       * eslint-plugin-react-hooks reports these; turn off the copies in
-       * @eslint-react so each problem is reported once.
+       * These Rules of React checks belong to the React Compiler. The
+       * "react-compiler" preset turns on eslint-plugin-react-hooks' version
+       * of them, so the copies in @eslint-react stay off in both cases.
        */
       '@eslint-react/error-boundaries': OFF,
       '@eslint-react/exhaustive-deps': OFF,
@@ -41,7 +42,10 @@ const config = [
       '@eslint-react/unsupported-syntax': OFF,
       '@eslint-react/use-memo': OFF,
 
-      // rules for https://www.npmjs.com/package/eslint-plugin-react-hooks
+      /**
+       * The classic hook rules. The React Compiler rules of
+       * eslint-plugin-react-hooks are in the opt-in "react-compiler" preset.
+       */
       'react-hooks/rules-of-hooks': ERROR,
       'react-hooks/exhaustive-deps': ERROR,
     },

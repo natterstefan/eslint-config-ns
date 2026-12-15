@@ -4,6 +4,16 @@ All notable changes to this project will be documented here. The format is based
 on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project
 adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+#### :wrench: Changed
+
+* The `react` preset no longer turns on the React Compiler rules of `eslint-plugin-react-hooks` (e.g. `set-state-in-effect`, `refs`, `preserve-manual-memoization`); it keeps `rules-of-hooks` and `exhaustive-deps`
+
+#### :rocket: New Feature
+
+* Optional `react-compiler` preset: the React Compiler rules of `eslint-plugin-react-hooks`, for projects that use the React Compiler or want to get ready for it
+
 ## v6.1.0 (2026-12-15)
 
 #### :wrench: Changed

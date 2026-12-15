@@ -22,6 +22,23 @@ describe('getPresets', () => {
     assert.ok(configs.length > 0)
   })
 
+  it('leaves the React Compiler rules to the react-compiler preset', async () => {
+    const rulesOf = configs =>
+      Object.assign({}, ...configs.map(config => config.rules ?? {}))
+
+    const react = rulesOf(await getPresets('react'))
+    assert.equal(react['react-hooks/rules-of-hooks'], 'error')
+    assert.equal(react['react-hooks/exhaustive-deps'], 'error')
+    assert.equal(react['react-hooks/set-state-in-effect'], undefined)
+    assert.equal(react['react-hooks/refs'], undefined)
+
+    const compiler = rulesOf(await getPresets('react', 'react-compiler'))
+    assert.equal(compiler['react-hooks/set-state-in-effect'], 'error')
+    assert.equal(compiler['react-hooks/refs'], 'error')
+    assert.equal(compiler['react-hooks/preserve-manual-memoization'], 'error')
+    assert.equal(compiler['react-hooks/exhaustive-deps'], 'error')
+  })
+
   it('loads the jest preset', async () => {
     const configs = await getPresets('jest')
     assert.ok(Array.isArray(configs))
