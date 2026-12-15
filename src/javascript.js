@@ -24,7 +24,10 @@ const restrictedSyntax = (() => {
     severity,
     ...selectors.filter(
       selector =>
-        typeof selector !== 'object' || selector.selector !== 'ForOfStatement',
+        typeof selector !== 'object' ||
+        selector === null ||
+        !('selector' in selector) ||
+        selector.selector !== 'ForOfStatement',
     ),
   ]
 })()
