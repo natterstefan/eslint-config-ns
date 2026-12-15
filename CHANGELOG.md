@@ -4,6 +4,12 @@ All notable changes to this project will be documented here. The format is based
 on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project
 adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+#### :rocket: New Feature
+
+* Optional `graphql` preset: lints `.graphql` and `.gql` documents with `@graphql-eslint/eslint-plugin` (optional peer `^5.0.0`, with `graphql` `^16.0.0 || ^17.0.0`) against the schema in the project's graphql-config file. It replaces the `eslint-plugin-graphql` setup of the v5-era projects, which has no flat config
+
 ## v6.0.0 (2026-12-15)
 
 #### :boom: Breaking Change

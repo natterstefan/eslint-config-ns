@@ -1,0 +1,10 @@
+type Query {
+  trip(id: ID!): Trip
+  trips: [Trip!]!
+}
+
+type Trip {
+  id: ID!
+  title: String!
+  code: String @deprecated(reason: "Use title")
+}

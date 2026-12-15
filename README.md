@@ -112,6 +112,9 @@ Pass the names of the presets you need to `getPresets`, as shown in
 
 ### Available Presets
 
+- `graphql` - checks `.graphql` and `.gql` documents against your schema with
+  [@graphql-eslint](https://www.npmjs.com/package/@graphql-eslint/eslint-plugin)
+  (must be installed, see below)
 - `javascript` - ESLint's recommended rules, the non-formatting rules of
   Airbnb's base config and
   [eslint-plugin-import-x](https://www.npmjs.com/package/eslint-plugin-import-x)
@@ -173,6 +176,46 @@ import { getPresets } from 'eslint-config-ns'
 
 export default await getPresets('typescript', 'react', 'next', 'prettier')
 ```
+
+### GraphQL Project
+
+The `graphql` preset lints GraphQL documents (`.graphql` and `.gql` files). It
+needs `@graphql-eslint/eslint-plugin` and `graphql`, both optional peer
+dependencies:
+
+```bash
+npm install --save-dev @graphql-eslint/eslint-plugin graphql
+```
+
+```js
+// eslint.config.js
+import { getPresets } from 'eslint-config-ns'
+
+export default await getPresets('typescript', 'react', 'graphql', 'prettier')
+```
+
+The preset sets no schema. `@graphql-eslint` reads it from your project's
+[graphql-config](https://the-guild.dev/graphql/config/docs) file, the same file
+that codegen and the GraphQL editor extensions read:
+
+```ts
+// graphql.config.ts
+import type { IGraphQLConfig } from 'graphql-config'
+
+const config: IGraphQLConfig = {
+  schema: 'graphql/schema.json',
+  documents: 'src/**/*.graphql',
+}
+
+export default config
+```
+
+A project with several schemas lists each as one of `projects` in that file.
+
+The preset turns on `@graphql-eslint`'s `operations-recommended` rules
+(including GraphQL's own validation rules) without `naming-convention` and
+`selection-set-depth`, warns on deprecated fields and requires `id` in every
+selection whose type has one, which normalising caches such as Apollo's need.
 
 ### Full-Featured Project
 
@@ -250,6 +293,8 @@ To validate your code in a CI pipeline, add the following to your
 - Node.js `^22.13.0 || >=24`
 - ESLint `^9.39.0 || ^10.0.0`
 - Optional peer dependencies, only for the presets that need them:
+  - `@graphql-eslint/eslint-plugin` `^5.0.0` and `graphql` `^16.0.0 || ^17.0.0`
+    (`graphql` preset)
   - `eslint-config-next` `^16.0.0` (`next` preset)
   - `prettier` `>=3.0.0` (`prettier.config.js`)
   - `typescript` `>=5.0.0 <6.1.0` (`typescript` preset)
