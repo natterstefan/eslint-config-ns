@@ -30,7 +30,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * Three Airbnb rules are relaxed: `no-use-before-define` (and its TypeScript version) allows calling a function declared further down, `no-continue` is off, and `no-restricted-syntax` no longer bans `for…of` (`for…in`, labels and `with` stay banned)
 * The `react` preset lints `.jsx` files
 * Dependencies updated: `typescript-eslint` 8.74, `eslint-plugin-jest` 29, `eslint-plugin-storybook` 11, `eslint-config-prettier` 10.1.9
-* CI tests Node.js 22 and 24 with ESLint 9.39.5 and the latest ESLint 10
+* CI tests Node.js 22.13.0, 24 and 26 with ESLint 9.39.5 and the latest ESLint 10
 
 #### :bug: Bug Fix
 
