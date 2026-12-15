@@ -126,6 +126,10 @@ Pass the names of the presets you need to `getPresets`, as shown in
   React Hooks and
   [jsx-a11y-x](https://www.npmjs.com/package/eslint-plugin-jsx-a11y-x) rules
 - `storybook` - Storybook rules
+- `stylistic` - optional formatting rules for projects without Prettier: the
+  formatting rules of Airbnb's base config on
+  [@stylistic/eslint-plugin](https://www.npmjs.com/package/@stylistic/eslint-plugin).
+  Use either `stylistic` or `prettier`, not both
 - `typescript` - TypeScript rules (includes JavaScript rules); needs no type
   information, so no `tsconfig.json` setup is required
 

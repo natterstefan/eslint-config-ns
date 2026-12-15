@@ -34,6 +34,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * The `next` preset allows re-exporting a default in Next.js route files (`export { default } from './opengraph-image'` in `twitter-image.tsx`) and `next/font` imports such as `DM_Sans`
 * The `next` preset parses JavaScript and TypeScript files with the `typescript-eslint` parser instead of eslint-config-next's Babel parser, and shares this package's `@typescript-eslint` and `react-hooks` plugins with eslint-config-next, so a different plugin version in the project does not fail with `Cannot redefine plugin`
 * TypeScript 6.0 is supported (optional peer `>=5.0.0 <6.1.0`); `prettier`, `typescript` and `eslint-config-next` are optional peer dependencies
+* New optional `stylistic` preset: Airbnb's formatting rules on `@stylistic/eslint-plugin` (^6.0.1), for projects without Prettier
 * Dependencies updated: `typescript-eslint` 8.74, `eslint-plugin-jest` 29, `eslint-plugin-storybook` 11, `eslint-config-prettier` 10.1.9
 * CI tests Node.js 22.13.0, 24 and 26 with ESLint 9.39.5 and the latest ESLint 10
 
