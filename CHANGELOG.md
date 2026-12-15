@@ -6,7 +6,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
-#### :boom: Breaking Change
+#### :house: Internal
 
 * Node.js `^22.18.0 || >=24` is required (was `^22.13.0 || >=24`), the minimum of `@graphql-eslint/eslint-plugin` 5; CI tests Node.js 22.18.0, 24 and 26
 
