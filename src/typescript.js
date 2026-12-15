@@ -4,7 +4,7 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import { flatConfigs as importXConfigs } from 'eslint-plugin-import-x'
 import { configs as tseslintConfigs } from 'typescript-eslint'
 
-import javascript from './javascript.js'
+import javascript, { unusedExpressions } from './javascript.js'
 import { ERROR, OFF, typescriptFiles } from './config.js'
 
 /**
@@ -31,6 +31,10 @@ const config = [
        */
       'no-shadow': OFF, // replaced by ts-eslint rule below
       '@typescript-eslint/no-shadow': ERROR,
+
+      // typescript-eslint replaces the core rule, keep its options
+      'no-unused-expressions': OFF,
+      '@typescript-eslint/no-unused-expressions': [ERROR, unusedExpressions],
 
       // NOTE: disable the base rule as it can report incorrect errors
       // https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/no-use-before-define.md
