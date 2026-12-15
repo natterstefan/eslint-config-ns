@@ -4,7 +4,7 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import { flatConfigs as importXConfigs } from 'eslint-plugin-import-x'
 import { configs as tseslintConfigs } from 'typescript-eslint'
 
-import javascript, { unusedExpressions } from './javascript.js'
+import javascript, { unusedExpressions, useBeforeDefine } from './javascript.js'
 import { ERROR, OFF, typescriptFiles } from './config.js'
 
 /**
@@ -39,11 +39,7 @@ const config = [
       // NOTE: disable the base rule as it can report incorrect errors
       // https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/no-use-before-define.md
       'no-use-before-define': OFF,
-      // function declarations are hoisted, so calling one above it is safe
-      '@typescript-eslint/no-use-before-define': [
-        ERROR,
-        { functions: false, classes: true, variables: true },
-      ],
+      '@typescript-eslint/no-use-before-define': [ERROR, useBeforeDefine],
 
       // the core rules report constructors with parameter properties
       'no-useless-constructor': OFF,
@@ -79,12 +75,6 @@ const config = [
       ],
 
       /**
-       * Can be configured in the tsconfig.json instead
-       * @see https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/explicit-module-boundary-types.md
-       */
-      '@typescript-eslint/explicit-module-boundary-types': OFF,
-
-      /**
        * e.g. allow extending DefaultRootState and other vendor interfaces
        */
       '@typescript-eslint/no-empty-object-type': [
@@ -92,9 +82,7 @@ const config = [
         { allowInterfaces: 'with-single-extends' },
       ],
 
-      // other typescript rules ideally checked by tsconfig.js
       '@typescript-eslint/no-explicit-any': OFF,
-      '@typescript-eslint/explicit-function-return-type': OFF,
     },
   },
 ]

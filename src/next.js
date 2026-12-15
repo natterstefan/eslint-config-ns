@@ -47,16 +47,7 @@ function withSharedPlugins(entry) {
       sharedPlugins[name] ?? plugin,
     ]),
   )
-  const usesTypescriptParser =
-    entry.plugins['@typescript-eslint'] !== undefined &&
-    entry.languageOptions?.parser !== undefined
-  return {
-    ...entry,
-    plugins,
-    ...(usesTypescriptParser && {
-      languageOptions: { ...entry.languageOptions, parser: tsParser },
-    }),
-  }
+  return { ...entry, plugins }
 }
 
 /**

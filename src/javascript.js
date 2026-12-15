@@ -20,6 +20,16 @@ export const unusedExpressions = {
 }
 
 /**
+ * Options of `no-use-before-define`, shared with its TypeScript replacement.
+ * Function declarations are hoisted, so calling one above it is safe.
+ */
+export const useBeforeDefine = {
+  functions: false,
+  classes: true,
+  variables: true,
+}
+
+/**
  * @type {Array<import('eslint').Linter.Config>}
  */
 const config = [
@@ -61,11 +71,7 @@ const config = [
             '`with` is disallowed in strict mode because it makes code impossible to predict and optimize.',
         },
       ],
-      // function declarations are hoisted, so calling one above it is safe
-      'no-use-before-define': [
-        ERROR,
-        { functions: false, classes: true, variables: true },
-      ],
+      'no-use-before-define': [ERROR, useBeforeDefine],
       'no-plusplus': OFF,
       'no-underscore-dangle': OFF, // e.g. __DEV__
       'no-unused-expressions': [ERROR, unusedExpressions],
