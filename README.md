@@ -106,27 +106,8 @@ export default [
 
 ## Usage
 
-Create an `eslint.config.mjs` file in your project root and import the
-configurations you need:
-
-```javascript
-// @ts-check
-
-import { getPresets } from 'eslint-config-ns'
-
-/**
- * @type {Array<import('eslint').Linter.Config>}
- */
-export default await getPresets(
-  // 'javascript',
-  'jest',
-  // 'next', // Uncomment if using Next.js
-  'prettier',
-  'react',
-  'storybook',
-  'typescript', // contains JavaScript
-)
-```
+Pass the names of the presets you need to `getPresets`, as shown in
+[Getting Started](#getting-started) above.
 
 ### Available Presets
 
@@ -153,7 +134,7 @@ export default await getPresets(
 ### Basic JavaScript Project
 
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default await getPresets('javascript', 'prettier')
@@ -162,7 +143,7 @@ export default await getPresets('javascript', 'prettier')
 ### React TypeScript Project
 
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default await getPresets(
@@ -182,7 +163,7 @@ npm install --save-dev eslint-config-next
 ```
 
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default await getPresets('typescript', 'react', 'next', 'prettier')
@@ -191,7 +172,7 @@ export default await getPresets('typescript', 'react', 'next', 'prettier')
 ### Full-Featured Project
 
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default await getPresets(
@@ -210,7 +191,7 @@ You can add your own custom rules by spreading the presets and adding your
 configuration:
 
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default [
@@ -254,7 +235,7 @@ To validate your code in a CI pipeline, add the following to your
 ```json
 {
   "scripts": {
-    "lint": "eslint src && prettier src --check"
+    "lint": "eslint . && prettier . --check"
   }
 }
 ```
@@ -291,7 +272,9 @@ To validate your code in a CI pipeline, add the following to your
   `__tests__/**` files, and its custom rules are active again (before, the style
   config replaced them).
 - **Next.js**: the `next` preset needs `eslint-config-next` instead of `next` as
-  peer dependency.
+  peer dependency. Remove your own `settings.react.version: "detect"`: the
+  preset sets the installed React version, because `"detect"` crashes
+  `eslint-plugin-react` on ESLint 10.
 - **TypeScript**: the `typescript` preset no longer sets
   `parserOptions.projectService`. `@typescript-eslint/no-empty-interface` is
   replaced by `@typescript-eslint/no-empty-object-type`.
@@ -303,6 +286,11 @@ The `javascript` preset contains rule settings copied from
 15.0.0 (MIT License, Copyright (c) 2012 Airbnb), without formatting rules and
 without rules ESLint has deprecated. The full license text is in
 [src/rules/airbnb.js](src/rules/airbnb.js).
+
+The `javascript` preset relaxes three of these rules: `no-use-before-define`
+allows calling a function declared further down, `no-continue` is off, and
+`no-restricted-syntax` allows `for…of` (`for…in`, labels and `with` stay
+banned).
 
 ## Contributing
 
