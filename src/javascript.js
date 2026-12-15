@@ -10,29 +10,6 @@ import { ERROR, OFF } from './config.js'
 import airbnb from './rules/airbnb.js'
 
 /**
- * Airbnb bans `for…of` because transpiling it needed regenerator-runtime,
- * which current targets no longer do. The rest of its list stays.
- *
- * @type {import('eslint').Linter.RuleEntry}
- */
-const restrictedSyntax = (() => {
-  const entry = airbnb.find(block => block.rules?.['no-restricted-syntax'])
-    ?.rules?.['no-restricted-syntax']
-  if (!Array.isArray(entry)) return ERROR
-  const [severity, ...selectors] = entry
-  return [
-    severity,
-    ...selectors.filter(
-      selector =>
-        typeof selector !== 'object' ||
-        selector === null ||
-        !('selector' in selector) ||
-        selector.selector !== 'ForOfStatement',
-    ),
-  ]
-})()
-
-/**
  * Options of `no-unused-expressions`, shared with its TypeScript replacement.
  * Short-circuit evaluations such as `ready && start()` are allowed.
  */
@@ -64,7 +41,26 @@ const config = [
       'class-methods-use-this': OFF,
       'no-case-declarations': OFF,
       'no-continue': OFF,
-      'no-restricted-syntax': restrictedSyntax,
+      // Airbnb's list without ForOfStatement: transpiling for…of no longer
+      // needs regenerator-runtime
+      'no-restricted-syntax': [
+        ERROR,
+        {
+          selector: 'ForInStatement',
+          message:
+            'for..in loops iterate over the entire prototype chain, which is virtually never what you want. Use Object.{keys,values,entries}, and iterate over the resulting array.',
+        },
+        {
+          selector: 'LabeledStatement',
+          message:
+            'Labels are a form of GOTO; using them makes code confusing and hard to maintain and understand.',
+        },
+        {
+          selector: 'WithStatement',
+          message:
+            '`with` is disallowed in strict mode because it makes code impossible to predict and optimize.',
+        },
+      ],
       // function declarations are hoisted, so calling one above it is safe
       'no-use-before-define': [
         ERROR,
