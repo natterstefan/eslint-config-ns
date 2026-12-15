@@ -1,0 +1,6 @@
+query Trip($id: ID!) {
+  trip(id: $id) {
+    id
+    title
+  }
+}

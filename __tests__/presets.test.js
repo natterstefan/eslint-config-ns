@@ -34,6 +34,12 @@ describe('getPresets', () => {
     assert.ok(configs.length > 0)
   })
 
+  it('loads the graphql preset', async () => {
+    const configs = await getPresets('graphql')
+    assert.ok(Array.isArray(configs))
+    assert.ok(configs.length > 0)
+  })
+
   it('loads the prettier preset', async () => {
     const configs = await getPresets('prettier')
     assert.ok(Array.isArray(configs))
