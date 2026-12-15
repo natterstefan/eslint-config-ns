@@ -7,3 +7,4 @@
 *.tgz
 node_modules
 tmp
+docs/superpowers/plans
