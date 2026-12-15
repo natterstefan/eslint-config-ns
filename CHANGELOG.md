@@ -6,9 +6,13 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+#### :boom: Breaking Change
+
+* Node.js `^22.18.0 || >=24` is required (was `^22.13.0 || >=24`), the minimum of `@graphql-eslint/eslint-plugin` 5; CI tests Node.js 22.18.0, 24 and 26
+
 #### :rocket: New Feature
 
-* Optional `graphql` preset: lints `.graphql` and `.gql` documents with `@graphql-eslint/eslint-plugin` (optional peer `^5.0.0`, with `graphql` `^16.0.0 || ^17.0.0`) against the schema in the project's graphql-config file. It needs Node.js `>=22.18.0`, the minimum of `@graphql-eslint/eslint-plugin` 5. It replaces `eslint-plugin-graphql`, which has no flat config
+* Optional `graphql` preset: lints `.graphql` and `.gql` documents with `@graphql-eslint/eslint-plugin` (optional peer `^5.0.0`, with `graphql` `^16.0.0 || ^17.0.0`) against the schema in the project's graphql-config file. It replaces `eslint-plugin-graphql`, which has no flat config
 
 ## v6.0.0 (2026-12-15)
 

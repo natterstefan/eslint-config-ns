@@ -181,8 +181,7 @@ export default await getPresets('typescript', 'react', 'next', 'prettier')
 
 The `graphql` preset lints GraphQL documents (`.graphql` and `.gql` files). It
 needs `@graphql-eslint/eslint-plugin` and `graphql`, both optional peer
-dependencies. `@graphql-eslint/eslint-plugin` 5 needs Node.js `>=22.18.0`, a
-higher minimum than the other presets:
+dependencies:
 
 ```bash
 npm install --save-dev @graphql-eslint/eslint-plugin graphql
@@ -291,12 +290,11 @@ To validate your code in a CI pipeline, add the following to your
 
 ## Requirements
 
-- Node.js `^22.13.0 || >=24`
+- Node.js `^22.18.0 || >=24`
 - ESLint `^9.39.0 || ^10.0.0`
 - Optional peer dependencies, only for the presets that need them:
   - `@graphql-eslint/eslint-plugin` `^5.0.0` and `graphql` `^16.0.0 || ^17.0.0`
-    (`graphql` preset; `@graphql-eslint/eslint-plugin` 5 needs Node.js
-    `>=22.18.0`)
+    (`graphql` preset)
   - `eslint-config-next` `^16.0.0` (`next` preset)
   - `prettier` `>=3.0.0` (`prettier.config.js`)
   - `typescript` `>=5.0.0 <6.1.0` (`typescript` preset)
@@ -307,7 +305,7 @@ To validate your code in a CI pipeline, add the following to your
   `eslint-config-ns-ts` are merged into `eslint-config-ns`. Uninstall them and
   use `getPresets(...)` in an `eslint.config.mjs` (flat config) as shown above.
   `.eslintrc*` files are no longer supported.
-- **Node.js and ESLint**: Node.js `^22.13.0 || >=24` and ESLint
+- **Node.js and ESLint**: Node.js `^22.18.0 || >=24` and ESLint
   `^9.39.0 || ^10.0.0` are required.
 - **Imports**: `eslint-plugin-import` is replaced by `eslint-plugin-import-x`.
   Rename `import/` to `import-x/` in `eslint-disable` comments and rule
