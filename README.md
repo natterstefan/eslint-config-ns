@@ -273,15 +273,13 @@ To validate your code in a CI pipeline, add the following to your
   `react/function-component-definition`, `react/prop-types`,
   `react/require-default-props`.
 - **Jest**: the `jest` preset applies only to `*.test.*`, `*.spec.*` and
-  `__tests__/**` files, and its custom rules are active again (before, the style
-  config replaced them).
+  `__tests__/**` files.
 - **Next.js**: the `next` preset needs `eslint-config-next` instead of `next` as
   peer dependency. Remove your own `settings.react.version: "detect"`: the
   preset sets the installed React version, because `"detect"` crashes
   `eslint-plugin-react` on ESLint 10.
-- **TypeScript**: the `typescript` preset no longer sets
-  `parserOptions.projectService`. `@typescript-eslint/no-empty-interface` is
-  replaced by `@typescript-eslint/no-empty-object-type`.
+- **TypeScript**: `@typescript-eslint/no-empty-interface` is replaced by
+  `@typescript-eslint/no-empty-object-type`.
 
 ## Airbnb rules
 
