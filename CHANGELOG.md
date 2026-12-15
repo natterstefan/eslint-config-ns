@@ -18,6 +18,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * `eslint-plugin-react-hooks` 7: its recommended config includes the React Compiler rules
 * The `jest` preset applies only to `*.test.*`, `*.spec.*` and `__tests__/**` files
 * The `next` preset loads `eslint-config-next` (optional peer `^16.0.0`) directly instead of going through `@eslint/eslintrc`; `next` is no longer a peer dependency
+* The `next` preset sets `settings.react.version` to the installed React version, because eslint-config-next's `"detect"` crashes `eslint-plugin-react` on ESLint 10: remove your own `settings.react.version: "detect"`
 * The `next` preset no longer includes `eslint-config-next/typescript`: the `typescript` preset covers it, and `@typescript-eslint/no-unused-vars` and `@typescript-eslint/no-unused-expressions` stay errors instead of warnings
 * `@typescript-eslint/no-empty-interface` is replaced by `@typescript-eslint/no-empty-object-type`
 * `no-confusing-arrow` is no longer enabled (ESLint deprecated it as a formatting rule)
@@ -31,20 +32,17 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * `no-unassigned-vars`, `no-useless-assignment` and `preserve-caught-error` are enabled
 * Three Airbnb rules are relaxed: `no-use-before-define` (and its TypeScript version) allows calling a function declared further down, `no-continue` is off, and `no-restricted-syntax` no longer bans `for…of` (`for…in`, labels and `with` stay banned)
 * The `react` preset lints `.jsx` files
+* `getPresets` applies the `next` preset after the other presets and the `prettier` preset always last, whatever order the names are passed in, so Next.js exceptions hold and Prettier turns off the formatting rules of every other preset
+* The `next` preset allows re-exporting a default in Next.js route files (`export { default } from './opengraph-image'` in `twitter-image.tsx`) and `next/font` imports such as `DM_Sans`
+* The `next` preset parses JavaScript and TypeScript files with the `typescript-eslint` parser instead of eslint-config-next's Babel parser, and shares this package's `@typescript-eslint` and `react-hooks` plugins with eslint-config-next, so a different plugin version in the project does not fail with `Cannot redefine plugin`
+* TypeScript 6.0 is supported (optional peer `>=5.0.0 <6.1.0`); `prettier`, `typescript` and `eslint-config-next` are optional peer dependencies
 * Dependencies updated: `typescript-eslint` 8.74, `eslint-plugin-jest` 29, `eslint-plugin-storybook` 11, `eslint-config-prettier` 10.1.9
 * CI tests Node.js 22.13.0, 24 and 26 with ESLint 9.39.5 and the latest ESLint 10
 
 #### :bug: Bug Fix
 
-* `getPresets` always applies the `prettier` preset last, so it turns off the formatting rules of every other preset
-* The `jest` preset's custom rules were replaced by the four `flat/style` rules; they are active again
-* The `typescript` preset no longer fails with "was not found by the project service" in projects (it pointed `tsconfigRootDir` at this package)
-* The `next` preset no longer fails with `Cannot redefine plugin "@typescript-eslint"` (or `"react-hooks"`) when the project resolves another version of the plugin than `eslint-config-next` does
-* The `next` preset sets `settings.react.version` to the installed React version, so `eslint-plugin-react` from `eslint-config-next` no longer crashes on ESLint 10 (`getFilename is not a function`)
-* The `next` preset allows re-exporting a default in Next.js route files (`export { default } from './opengraph-image'` in `twitter-image.tsx`) and `next/font` imports such as `DM_Sans`; `getPresets` applies it after the other presets so these exceptions hold in any order
 * The `typescript` preset accepts augmented global interfaces (`interface Window`) without the `I` prefix
-* The `typescript` preset allows short-circuit expressions such as `ready && start()`, like the `javascript` preset (`@typescript-eslint/no-unused-expressions` replaced the core rule with stricter defaults)
-* The `javascript` preset resolves extensionless imports of `.jsx` files (`import Button from './Button'`) again
+
 ## v5.0.0 (2023-08-07)
 
 #### :rocket: New Feature
