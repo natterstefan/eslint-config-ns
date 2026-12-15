@@ -22,6 +22,8 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 * `@typescript-eslint/no-empty-interface` is replaced by `@typescript-eslint/no-empty-object-type`
 * `no-confusing-arrow` is no longer enabled (ESLint deprecated it as a formatting rule)
 * `eslint-plugin-prettier` and `@eslint/eslintrc` are no longer dependencies
+* `package.json` has an `exports` field: only `eslint-config-ns`, `eslint-config-ns/prettier.config.js`, `eslint-config-ns/tsconfig.json` and `eslint-config-ns/package.json` can be imported; deep imports such as `eslint-config-ns/src/react.js` no longer work
+* The shipped `tsconfig.json` no longer sets `importHelpers` (set it in your project if you use `tslib`), and drops `noImplicitAny` and `strictNullChecks`, which `strict` already enables
 
 #### :rocket: New Feature
 

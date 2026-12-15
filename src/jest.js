@@ -15,7 +15,6 @@ const config = [
     ],
     plugins: { jest },
     languageOptions: { globals: jest.environments.globals.globals },
-    settings: { jest: { version: 'detect' } },
     rules: {
       ...jest.configs['flat/style'].rules,
 
