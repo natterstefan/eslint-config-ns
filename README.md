@@ -1,5 +1,6 @@
 # eslint-config-ns
 
+[![npm version](https://img.shields.io/npm/v/eslint-config-ns)](https://www.npmjs.com/package/eslint-config-ns)
 [![GitHub issues](https://img.shields.io/github/issues/natterstefan/eslint-config-ns)](https://github.com/natterstefan/eslint-config-ns/issues)
 [![GitHub stars](https://img.shields.io/github/stars/natterstefan/eslint-config-ns)](https://github.com/natterstefan/eslint-config-ns/stargazers)
 [![GitHub license](https://img.shields.io/github/license/natterstefan/eslint-config-ns)](https://github.com/natterstefan/eslint-config-ns/blob/main/LICENSE)
