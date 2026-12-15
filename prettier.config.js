@@ -1,4 +1,9 @@
-export default {
+// @ts-check
+
+/**
+ * @type {import('prettier').Config}
+ */
+const config = {
   arrowParens: 'avoid',
   bracketSpacing: true,
   endOfLine: 'auto',
@@ -10,3 +15,5 @@ export default {
   tabWidth: 2,
   useTabs: false,
 }
+
+export default config

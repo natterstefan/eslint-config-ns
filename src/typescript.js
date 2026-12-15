@@ -1,29 +1,24 @@
 // @ts-check
 
-// eslint-disable-next-line import/no-unresolved -- False positive
-import tseslint from 'typescript-eslint'
-// @ts-expect-error -- False positive
-import importPlugin from 'eslint-plugin-import'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import { flatConfigs as importXConfigs } from 'eslint-plugin-import-x'
+import { configs as tseslintConfigs } from 'typescript-eslint'
 
-import javascript from './javascript.js'
+import javascript, { unusedExpressions, useBeforeDefine } from './javascript.js'
 import { ERROR, OFF, typescriptFiles } from './config.js'
 
 /**
  * @type {Array<import('eslint').Linter.Config>}
  */
-export default [
+const config = [
   ...javascript,
-  ...tseslint.configs.recommended,
-  importPlugin.configs.typescript,
+  ...tseslintConfigs.recommended,
+  importXConfigs.typescript,
   {
     files: typescriptFiles,
-    languageOptions: {
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
+    settings: {
+      'import-x/resolver-next': [createTypeScriptImportResolver()],
     },
-    settings: { 'import/resolver': 'typescript' },
     rules: {
       /**
        * Typescript Rules
@@ -37,10 +32,23 @@ export default [
       'no-shadow': OFF, // replaced by ts-eslint rule below
       '@typescript-eslint/no-shadow': ERROR,
 
+      // typescript-eslint replaces the core rule, keep its options
+      'no-unused-expressions': OFF,
+      '@typescript-eslint/no-unused-expressions': [ERROR, unusedExpressions],
+
       // NOTE: disable the base rule as it can report incorrect errors
       // https://github.com/typescript-eslint/typescript-eslint/blob/master/packages/eslint-plugin/docs/rules/no-use-before-define.md
       'no-use-before-define': OFF,
-      '@typescript-eslint/no-use-before-define': ERROR,
+      '@typescript-eslint/no-use-before-define': [ERROR, useBeforeDefine],
+
+      // the core rules report constructors with parameter properties
+      'no-useless-constructor': OFF,
+      '@typescript-eslint/no-useless-constructor': ERROR,
+      'no-empty-function': OFF,
+      '@typescript-eslint/no-empty-function': [
+        ERROR,
+        { allow: ['arrowFunctions', 'functions', 'methods'] },
+      ],
 
       // allow to use _ as prefix for unused arguments to functions, in order to implement interfaces
       '@typescript-eslint/no-unused-vars': [
@@ -57,41 +65,26 @@ export default [
           format: ['PascalCase'],
           leadingUnderscore: 'allow',
           custom: { regex: '^I[A-Z]', match: true },
+          // global interfaces a project augments keep their own names
+          filter: {
+            regex:
+              '^(Window|Document|Navigator|HTMLElement|ProcessEnv|ImportMeta|ImportMetaEnv|IntrinsicElements|CSSProperties|Global)$',
+            match: false,
+          },
         },
       ],
-      // disable old rule
-      '@typescript-eslint/interface-name-prefix': OFF,
-
-      /**
-       * Can be configured in the tsconfig.json instead
-       * @see https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/docs/rules/explicit-module-boundary-types.md
-       */
-      '@typescript-eslint/explicit-module-boundary-types': OFF,
 
       /**
        * e.g. allow extending DefaultRootState and other vendor interfaces
        */
-      '@typescript-eslint/no-empty-interface': [
+      '@typescript-eslint/no-empty-object-type': [
         ERROR,
-        { allowSingleExtends: true },
+        { allowInterfaces: 'with-single-extends' },
       ],
 
-      /**
-       * NOTE: disable both rules as they can report incorrect errors
-       *
-       * eg. assignment of let variable does not work properly with this rule
-       * ```tsx
-       * ;({ statusCode } = err)
-       * ```
-       *
-       * TODO: enable again once this issue is fixed!
-       */
-      'no-extra-semi': OFF,
-      '@typescript-eslint/no-extra-semi': OFF,
-
-      // other typescript rules ideally checked by tsconfig.js
       '@typescript-eslint/no-explicit-any': OFF,
-      '@typescript-eslint/explicit-function-return-type': OFF,
     },
   },
 ]
+
+export default config

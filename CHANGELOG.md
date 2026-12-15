@@ -4,8 +4,43 @@ All notable changes to this project will be documented here. The format is based
 on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project
 adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-<!-- DO NOT CHANGE THESE COMMENTS - See .github/actions/release.yml -->
-<!-- insert-new-changelog-here -->
+## v6.0.0 (unreleased)
+
+#### :boom: Breaking Change
+
+* `eslint-config-ns-base`, `eslint-config-ns-ts-base` and `eslint-config-ns-ts` are merged into `eslint-config-ns`, which uses flat config only (`getPresets(...)`)
+* Node.js `^22.13.0 || >=24` and ESLint `^9.39.0 || ^10.0.0` are required
+* `eslint-plugin-import` is replaced by `eslint-plugin-import-x`: rule IDs change from `import/*` to `import-x/*`
+* `eslint-plugin-react` is replaced by `@eslint-react/eslint-plugin`; dropped rules without equivalent: `react/jsx-curly-brace-presence`, `react/jsx-filename-extension`, `react/jsx-props-no-spreading`, `react/sort-comp`, `react/function-component-definition`, `react/prop-types`, `react/require-default-props` and the rest of `eslint-plugin-react`'s recommended set
+* `eslint-plugin-jsx-a11y` is replaced by `eslint-plugin-jsx-a11y-x`: rule IDs change from `jsx-a11y/*` to `jsx-a11y-x/*`
+* `eslint-plugin-react-hooks` 7: its recommended config includes the React Compiler rules
+* The `jest` preset applies only to `*.test.*`, `*.spec.*` and `__tests__/**` files
+* The `next` preset loads `eslint-config-next` (optional peer `^16.0.0`) directly instead of going through `@eslint/eslintrc`; `next` is no longer a peer dependency
+* The `next` preset sets `settings.react.version` to the installed React version, because eslint-config-next's `"detect"` crashes `eslint-plugin-react` on ESLint 10: remove your own `settings.react.version: "detect"`
+* The `next` preset no longer includes `eslint-config-next/typescript`: the `typescript` preset covers it, and `@typescript-eslint/no-unused-vars` and `@typescript-eslint/no-unused-expressions` stay errors instead of warnings
+* `@typescript-eslint/no-empty-interface` is replaced by `@typescript-eslint/no-empty-object-type`
+* `no-confusing-arrow` is no longer enabled (ESLint deprecated it as a formatting rule)
+* `eslint-plugin-prettier` and `@eslint/eslintrc` are no longer dependencies
+* `package.json` has an `exports` field: only `eslint-config-ns`, `eslint-config-ns/prettier.config.js`, `eslint-config-ns/tsconfig.json` and `eslint-config-ns/package.json` can be imported; deep imports such as `eslint-config-ns/src/react.js` no longer work
+* The shipped `tsconfig.json` no longer sets `importHelpers` (set it in your project if you use `tslib`), and drops `noImplicitAny` and `strictNullChecks`, which `strict` already enables
+
+#### :rocket: New Feature
+
+* The `javascript` preset adds ESLint's recommended rules and the non-formatting rules of `eslint-config-airbnb-base@15.0.0`
+* `no-unassigned-vars`, `no-useless-assignment` and `preserve-caught-error` are enabled
+* Three Airbnb rules are relaxed: `no-use-before-define` (and its TypeScript version) allows calling a function declared further down, `no-continue` is off, and `no-restricted-syntax` no longer bans `for…of` (`for…in`, labels and `with` stay banned)
+* The `react` preset lints `.jsx` files
+* `getPresets` applies the `next` preset after the other presets and the `prettier` preset always last, whatever order the names are passed in, so Next.js exceptions hold and Prettier turns off the formatting rules of every other preset
+* The `next` preset allows re-exporting a default in Next.js route files (`export { default } from './opengraph-image'` in `twitter-image.tsx`) and `next/font` imports such as `DM_Sans`
+* The `next` preset parses JavaScript and TypeScript files with the `typescript-eslint` parser instead of eslint-config-next's Babel parser, and shares this package's `@typescript-eslint` and `react-hooks` plugins with eslint-config-next, so a different plugin version in the project does not fail with `Cannot redefine plugin`
+* TypeScript 6.0 is supported (optional peer `>=5.0.0 <6.1.0`); `prettier`, `typescript` and `eslint-config-next` are optional peer dependencies
+* Dependencies updated: `typescript-eslint` 8.74, `eslint-plugin-jest` 29, `eslint-plugin-storybook` 11, `eslint-config-prettier` 10.1.9
+* CI tests Node.js 22.13.0, 24 and 26 with ESLint 9.39.5 and the latest ESLint 10
+
+#### :bug: Bug Fix
+
+* The `typescript` preset accepts augmented global interfaces (`interface Window`) without the `I` prefix
+
 ## v5.0.0 (2023-08-07)
 
 #### :rocket: New Feature

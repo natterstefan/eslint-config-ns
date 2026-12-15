@@ -106,44 +106,35 @@ export default [
 
 ## Usage
 
-Create an `eslint.config.mjs` file in your project root and import the
-configurations you need:
-
-```javascript
-// @ts-check
-
-import { getPresets } from 'eslint-config-ns'
-
-/**
- * @type {Array<import('eslint').Linter.Config>}
- */
-export default await getPresets(
-  // 'javascript',
-  'jest',
-  // 'next', // Uncomment if using Next.js
-  'prettier',
-  'react',
-  'storybook',
-  'typescript', // contains JavaScript
-)
-```
+Pass the names of the presets you need to `getPresets`, as shown in
+[Getting Started](#getting-started) above.
 
 ### Available Presets
 
-- `javascript` - Base JavaScript rules
-- `jest` - Jest testing rules
-- `next` - Next.js rules
-- `prettier` - Prettier integration
-- `react` - React and JSX rules
+- `javascript` - ESLint's recommended rules, the non-formatting rules of
+  Airbnb's base config and
+  [eslint-plugin-import-x](https://www.npmjs.com/package/eslint-plugin-import-x)
+- `jest` - Jest rules, applied only to `*.test.*`, `*.spec.*` and `__tests__/**`
+  files
+- `next` - Next.js rules from
+  [eslint-config-next](https://www.npmjs.com/package/eslint-config-next) (must
+  be installed, see below)
+- `prettier` - turns off rules that conflict with Prettier (`getPresets` always
+  applies it last)
+- `react` -
+  [@eslint-react](https://www.npmjs.com/package/@eslint-react/eslint-plugin),
+  React Hooks and
+  [jsx-a11y-x](https://www.npmjs.com/package/eslint-plugin-jsx-a11y-x) rules
 - `storybook` - Storybook rules
-- `typescript` - TypeScript rules (includes JavaScript rules)
+- `typescript` - TypeScript rules (includes JavaScript rules); needs no type
+  information, so no `tsconfig.json` setup is required
 
 ## Configuration Examples
 
 ### Basic JavaScript Project
 
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default await getPresets('javascript', 'prettier')
@@ -152,7 +143,7 @@ export default await getPresets('javascript', 'prettier')
 ### React TypeScript Project
 
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default await getPresets(
@@ -164,8 +155,15 @@ export default await getPresets(
 
 ### Next.js Project
 
+The `next` preset loads `eslint-config-next`, which is an optional peer
+dependency. Install it next to `next`:
+
+```bash
+npm install --save-dev eslint-config-next
+```
+
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default await getPresets('typescript', 'react', 'next', 'prettier')
@@ -174,7 +172,7 @@ export default await getPresets('typescript', 'react', 'next', 'prettier')
 ### Full-Featured Project
 
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default await getPresets(
@@ -193,7 +191,7 @@ You can add your own custom rules by spreading the presets and adding your
 configuration:
 
 ```javascript
-// eslint.config.js
+// eslint.config.mjs
 import { getPresets } from 'eslint-config-ns'
 
 export default [
@@ -237,16 +235,60 @@ To validate your code in a CI pipeline, add the following to your
 ```json
 {
   "scripts": {
-    "lint": "eslint src && prettier src --check"
+    "lint": "eslint . && prettier . --check"
   }
 }
 ```
 
 ## Requirements
 
-- Node.js >=20
-- ESLint >=9.x
-- Prettier >=3.x
+- Node.js `^22.13.0 || >=24`
+- ESLint `^9.39.0 || ^10.0.0`
+- Optional peer dependencies, only for the presets that need them:
+  - `eslint-config-next` `^16.0.0` (`next` preset)
+  - `prettier` `>=3.0.0` (`prettier.config.js`)
+  - `typescript` `>=5.0.0 <6.1.0` (`typescript` preset)
+
+## Migrating from v5
+
+- **One package**: `eslint-config-ns-base`, `eslint-config-ns-ts-base` and
+  `eslint-config-ns-ts` are merged into `eslint-config-ns`. Uninstall them and
+  use `getPresets(...)` in an `eslint.config.mjs` (flat config) as shown above.
+  `.eslintrc*` files are no longer supported.
+- **Node.js and ESLint**: Node.js `^22.13.0 || >=24` and ESLint
+  `^9.39.0 || ^10.0.0` are required.
+- **Imports**: `eslint-plugin-import` is replaced by `eslint-plugin-import-x`.
+  Rename `import/` to `import-x/` in `eslint-disable` comments and rule
+  overrides, e.g. `import/no-unresolved` → `import-x/no-unresolved`.
+- **React**: `eslint-plugin-react` is replaced by `@eslint-react/eslint-plugin`
+  (rule IDs `@eslint-react/*`), and `eslint-plugin-jsx-a11y` by
+  `eslint-plugin-jsx-a11y-x` (rule IDs `jsx-a11y-x/*`). These custom React rules
+  have no `@eslint-react` equivalent and are gone:
+  `react/jsx-curly-brace-presence`, `react/jsx-filename-extension`,
+  `react/jsx-props-no-spreading`, `react/sort-comp`,
+  `react/function-component-definition`, `react/prop-types`,
+  `react/require-default-props`.
+- **Jest**: the `jest` preset applies only to `*.test.*`, `*.spec.*` and
+  `__tests__/**` files.
+- **Next.js**: the `next` preset needs `eslint-config-next` instead of `next` as
+  peer dependency. Remove your own `settings.react.version: "detect"`: the
+  preset sets the installed React version, because `"detect"` crashes
+  `eslint-plugin-react` on ESLint 10.
+- **TypeScript**: `@typescript-eslint/no-empty-interface` is replaced by
+  `@typescript-eslint/no-empty-object-type`.
+
+## Airbnb rules
+
+The `javascript` preset contains rule settings copied from
+[eslint-config-airbnb-base](https://github.com/airbnb/javascript/tree/master/packages/eslint-config-airbnb-base)
+15.0.0 (MIT License, Copyright (c) 2012 Airbnb), without formatting rules and
+without rules ESLint has deprecated. The full license text is in
+[src/rules/airbnb.js](src/rules/airbnb.js).
+
+The `javascript` preset relaxes three of these rules: `no-use-before-define`
+allows calling a function declared further down, `no-continue` is off, and
+`no-restricted-syntax` allows `for…of` (`for…in`, labels and `with` stay
+banned).
 
 ## Contributing
 
