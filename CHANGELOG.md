@@ -8,7 +8,7 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 #### :rocket: New Feature
 
-* Optional `graphql` preset: lints `.graphql` and `.gql` documents with `@graphql-eslint/eslint-plugin` (optional peer `^5.0.0`, with `graphql` `^16.0.0 || ^17.0.0`) against the schema in the project's graphql-config file. It replaces the `eslint-plugin-graphql` setup of the v5-era projects, which has no flat config
+* Optional `graphql` preset: lints `.graphql` and `.gql` documents with `@graphql-eslint/eslint-plugin` (optional peer `^5.0.0`, with `graphql` `^16.0.0 || ^17.0.0`) against the schema in the project's graphql-config file. It needs Node.js `>=22.18.0`, the minimum of `@graphql-eslint/eslint-plugin` 5. It replaces `eslint-plugin-graphql`, which has no flat config
 
 ## v6.0.0 (2026-12-15)
 

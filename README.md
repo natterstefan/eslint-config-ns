@@ -181,7 +181,8 @@ export default await getPresets('typescript', 'react', 'next', 'prettier')
 
 The `graphql` preset lints GraphQL documents (`.graphql` and `.gql` files). It
 needs `@graphql-eslint/eslint-plugin` and `graphql`, both optional peer
-dependencies:
+dependencies. `@graphql-eslint/eslint-plugin` 5 needs Node.js `>=22.18.0`, a
+higher minimum than the other presets:
 
 ```bash
 npm install --save-dev @graphql-eslint/eslint-plugin graphql
@@ -294,7 +295,8 @@ To validate your code in a CI pipeline, add the following to your
 - ESLint `^9.39.0 || ^10.0.0`
 - Optional peer dependencies, only for the presets that need them:
   - `@graphql-eslint/eslint-plugin` `^5.0.0` and `graphql` `^16.0.0 || ^17.0.0`
-    (`graphql` preset)
+    (`graphql` preset; `@graphql-eslint/eslint-plugin` 5 needs Node.js
+    `>=22.18.0`)
   - `eslint-config-next` `^16.0.0` (`next` preset)
   - `prettier` `>=3.0.0` (`prettier.config.js`)
   - `typescript` `>=5.0.0 <6.1.0` (`typescript` preset)
