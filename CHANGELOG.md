@@ -8,11 +8,11 @@ adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 #### :wrench: Changed
 
-* The `react` preset no longer turns on the React Compiler rules of `eslint-plugin-react-hooks` (e.g. `set-state-in-effect`, `refs`, `preserve-manual-memoization`); it keeps `rules-of-hooks` and `exhaustive-deps`
+* The `react` preset no longer turns on the `eslint-plugin-react-hooks` rules that mainly serve the React Compiler or performance (`set-state-in-effect`, `refs`, `preserve-manual-memoization`, `incompatible-library`, `unsupported-syntax`, `config`, `gating`). It keeps `rules-of-hooks`, `exhaustive-deps` and the checks that find bugs without the compiler (`error-boundaries`, `globals`, `immutability`, `purity`, `set-state-in-render`, `static-components`, `use-memo`)
 
 #### :rocket: New Feature
 
-* Optional `react-compiler` preset: the React Compiler rules of `eslint-plugin-react-hooks`, for projects that use the React Compiler or want to get ready for it
+* Optional `react-compiler` preset: the compiler and performance rules of `eslint-plugin-react-hooks` listed above, for projects that use the React Compiler or want to get ready for it
 
 ## v6.1.0 (2026-12-15)
 

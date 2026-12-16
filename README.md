@@ -127,12 +127,16 @@ Pass the names of the presets you need to `getPresets`, as shown in
   applies it last)
 - `react` -
   [@eslint-react](https://www.npmjs.com/package/@eslint-react/eslint-plugin),
-  the classic React Hooks rules (`rules-of-hooks`, `exhaustive-deps`) and
+  React Hooks rules (`rules-of-hooks`, `exhaustive-deps` and the Rules of React
+  checks that find bugs without the compiler, e.g. `immutability`, `purity`,
+  `static-components`) and
   [jsx-a11y-x](https://www.npmjs.com/package/eslint-plugin-jsx-a11y-x) rules
 - `react-compiler` - optional, with `react`: the React Compiler rules of
   [eslint-plugin-react-hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks)
-  (e.g. `set-state-in-effect`, `refs`, `preserve-manual-memoization`). Turn it
-  on in projects that use the React Compiler or want to get ready for it
+  that mainly serve the compiler or performance (`set-state-in-effect`, `refs`,
+  `preserve-manual-memoization`, `incompatible-library`, `unsupported-syntax`,
+  `config`, `gating`). Turn it on in projects that use the React Compiler or
+  want to get ready for it
 - `storybook` - Storybook rules
 - `stylistic` - optional formatting rules for projects without Prettier: the
   formatting rules of Airbnb's base config on
@@ -321,8 +325,9 @@ To validate your code in a CI pipeline, add the following to your
   `react/jsx-curly-brace-presence`, `react/jsx-filename-extension`,
   `react/jsx-props-no-spreading`, `react/sort-comp`,
   `react/function-component-definition`, `react/prop-types`,
-  `react/require-default-props`. The React Compiler rules of
-  `eslint-plugin-react-hooks` 7 are in the opt-in `react-compiler` preset.
+  `react/require-default-props`. Of the rules `eslint-plugin-react-hooks` 7
+  adds, the ones that mainly serve the React Compiler are in the opt-in
+  `react-compiler` preset.
 - **Jest**: the `jest` preset applies only to `*.test.*`, `*.spec.*` and
   `__tests__/**` files.
 - **Next.js**: the `next` preset needs `eslint-config-next` instead of `next` as

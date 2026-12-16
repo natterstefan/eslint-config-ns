@@ -25,9 +25,9 @@ const config = [
     },
     rules: {
       /**
-       * These Rules of React checks belong to the React Compiler. The
-       * "react-compiler" preset turns on eslint-plugin-react-hooks' version
-       * of them, so the copies in @eslint-react stay off in both cases.
+       * eslint-plugin-react-hooks reports these (below, or in the
+       * "react-compiler" preset); turn off the copies in @eslint-react so
+       * each problem is reported once.
        */
       '@eslint-react/error-boundaries': OFF,
       '@eslint-react/exhaustive-deps': OFF,
@@ -42,12 +42,21 @@ const config = [
       '@eslint-react/unsupported-syntax': OFF,
       '@eslint-react/use-memo': OFF,
 
-      /**
-       * The classic hook rules. The React Compiler rules of
-       * eslint-plugin-react-hooks are in the opt-in "react-compiler" preset.
-       */
+      // rules for https://www.npmjs.com/package/eslint-plugin-react-hooks
       'react-hooks/rules-of-hooks': ERROR,
       'react-hooks/exhaustive-deps': ERROR,
+      /**
+       * Rules of React checks that find bugs with or without the React
+       * Compiler. The checks that mainly serve the compiler or performance are
+       * in the opt-in "react-compiler" preset.
+       */
+      'react-hooks/error-boundaries': ERROR,
+      'react-hooks/globals': ERROR,
+      'react-hooks/immutability': ERROR,
+      'react-hooks/purity': ERROR,
+      'react-hooks/set-state-in-render': ERROR,
+      'react-hooks/static-components': ERROR,
+      'react-hooks/use-memo': ERROR,
     },
   },
 ]

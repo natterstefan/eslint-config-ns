@@ -22,13 +22,16 @@ describe('getPresets', () => {
     assert.ok(configs.length > 0)
   })
 
-  it('leaves the React Compiler rules to the react-compiler preset', async () => {
+  it('leaves the compiler-only rules to the react-compiler preset', async () => {
     const rulesOf = configs =>
       Object.assign({}, ...configs.map(config => config.rules ?? {}))
 
     const react = rulesOf(await getPresets('react'))
     assert.equal(react['react-hooks/rules-of-hooks'], 'error')
     assert.equal(react['react-hooks/exhaustive-deps'], 'error')
+    assert.equal(react['react-hooks/immutability'], 'error')
+    assert.equal(react['react-hooks/purity'], 'error')
+    assert.equal(react['react-hooks/static-components'], 'error')
     assert.equal(react['react-hooks/set-state-in-effect'], undefined)
     assert.equal(react['react-hooks/refs'], undefined)
 
