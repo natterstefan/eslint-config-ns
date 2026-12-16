@@ -3,6 +3,8 @@ name: Publish to npm
 # Publishes with npm trusted publishing (OIDC): no npm token is stored in the
 # repository, and npm attaches a provenance attestation to every release.
 # The trusted publisher on npmjs.com must point at this file name.
+# After a tag is published, a GitHub release is created with that version's
+# section of CHANGELOG.md as its notes.
 
 on:
   push:
@@ -43,3 +45,38 @@ jobs:
 
       # prepublishOnly runs lint and tests before the upload.
       - run: npm publish
+
+  release:
+    needs: publish
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      # The notes are the lines between "## <tag> (" and the next "## " heading.
+      # An empty section fails the job, so a release never ships without notes.
+      - name: Extract the release notes from CHANGELOG.md
+        run: |
+          awk -v tag="$GITHUB_REF_NAME" '
+            index($0, "## " tag " (") == 1 { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::CHANGELOG.md has no section for $GITHUB_REF_NAME"
+            exit 1
+          fi
+          cat release-notes.md
+
+      # A tag with a pre-release suffix (v6.2.0-rc.0) becomes a pre-release
+      # and does not replace the latest release.
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease --latest=false" ;; esac
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file release-notes.md $prerelease
